@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Panel de administración AltaAtención – Gestión de clientes, motores y expedientes de reparación." />
+  <title>Panel Admin | AltaAtención</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../styles/variables.css" />
+  <link rel="stylesheet" href="../../styles/global.css" />
+  <link rel="stylesheet" href="../../styles/components.css" />
+  <link rel="stylesheet" href="../../styles/admin.css" />
+</head>
+<body class="admin-body">
+
+  <!-- ══════ SIDEBAR ══════ -->
+  <aside class="sidebar" id="sidebar">
+
+    <!-- Brand -->
+    <div class="sidebar-brand">
+      <div class="brand-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>
+        </svg>
+      </div>
+      <div class="sidebar-brand-text">
+        <div class="name">AltaAtención</div>
+        <div class="tag">Panel Admin</div>
+      </div>
+    </div>
+
+    <!-- User -->
+    <div class="sidebar-user">
+      <div class="sidebar-avatar">AD</div>
+      <div class="sidebar-user-info">
+        <div class="u-name">Admin Demo</div>
+        <div class="u-role">Administrador</div>
+      </div>
+    </div>
+
+    <!-- Nav -->
+    <nav class="sidebar-nav">
+
+      <div class="nav-section-label">Principal</div>
+
+      <a href="#" class="nav-item active" id="navDashboard">
+        <span class="nav-item-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+        <span class="nav-item-label">Dashboard</span>
+      </a>
+
+      <div class="nav-section-label">Taller</div>
+
+      <!-- Clientes -->
+      <a href="#" class="nav-item" id="navClientes">
+        <span class="nav-item-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <span class="nav-item-label">Clientes</span>
+        <span class="nav-badge">24</span>
+      </a>
+
+      <!-- Motores -->
+      <a href="#" class="nav-item" id="navMotores">
+        <span class="nav-item-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg></span>
+        <span class="nav-item-label">Motores</span>
+        <span class="nav-badge">9</span>
+      </a>
+
+      <!-- Órdenes de trabajo -->
+      <a href="#" class="nav-item" id="navOrdenes">
+        <span class="nav-item-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="15" y2="16"/></svg></span>
+        <span class="nav-item-label">Órdenes de trabajo</span>
+      </a>
+
+      <div class="nav-section-label">Medios</div>
+
+      <!-- Expedientes (fotos/videos por motor) -->
+      <a href="#" class="nav-item" id="navExpedientes">
+        <span class="nav-item-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span>
+        <span class="nav-item-label">Expedientes</span>
+      </a>
+
+      <!-- Galería general -->
+      <a href="#" class="nav-item" id="navGaleria">
+        <span class="nav-item-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
+        <span class="nav-item-label">Galería</span>
+        <span class="nav-badge">50</span>
+      </a>
+
+      <div class="nav-section-label">Sistema</div>
+
+      <a href="#" class="nav-item" id="navReportes">
+        <span class="nav-item-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+        <span class="nav-item-label">Reportes</span>
+      </a>
+
+      <a href="#" class="nav-item" id="navConfig">
+        <span class="nav-item-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+        <span class="nav-item-label">Configuración</span>
+      </a>
+
+      <a href="../../pages/auth/login.html" class="nav-item" id="navLogout">
+        <span class="nav-item-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span>
+        <span class="nav-item-label">Cerrar sesión</span>
+      </a>
+    </nav>
+
+    <!-- Toggle -->
+    <div class="sidebar-toggle">
+      <button class="btn-toggle-sidebar" id="btnToggleSidebar" aria-label="Colapsar menú">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ══════ MAIN ══════ -->
+  <div class="admin-main">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="Buscar clientes, motores, expedientes…" id="searchInput" />
+      </div>
+      <div class="topbar-actions">
+        <button class="topbar-btn" id="btnNotifications" aria-label="Notificaciones">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notif-dot"></span>
+        </button>
+        <button class="topbar-btn" id="btnMessages" aria-label="Mensajes">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </button>
+        <div class="topbar-divider"></div>
+        <div class="topbar-avatar" id="topbarAvatar">AD</div>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main class="admin-content">
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <div>
+          <div class="breadcrumb">
+            <a href="#">Admin</a>
+            <span class="breadcrumb-sep">›</span>
+            <span>Dashboard</span>
+          </div>
+          <h1 class="page-title">Dashboard</h1>
+          <p class="page-subtitle">Resumen general del taller y clientes activos.</p>
+        </div>
+        <button class="btn-accent" id="btnNuevoCliente" style="border-radius:14px;padding:12px 24px;font-size:0.85rem;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:middle;margin-right:6px;"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Nuevo cliente
+        </button>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon stat-icon--blue">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">Clientes</div>
+            <div class="stat-value">24</div>
+            <div class="stat-change stat-change--up">↑ 3 este mes</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon stat-icon--orange">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">Motores en proceso</div>
+            <div class="stat-value">9</div>
+            <div class="stat-change stat-change--up">↑ 2 esta semana</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon stat-icon--green">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">Completados</div>
+            <div class="stat-value">47</div>
+            <div class="stat-change stat-change--up">↑ 5 este mes</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon stat-icon--purple">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">Archivos (fotos/video)</div>
+            <div class="stat-value">50</div>
+            <div class="stat-change stat-change--down">2.4 GB usados</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Grid -->
+      <div class="bottom-grid">
+
+        <!-- Clientes recientes con motores -->
+        <div class="widget">
+          <div class="widget-header">
+            <div>
+              <div class="widget-title">Clientes con motores activos</div>
+              <div class="widget-subtitle">Expedientes en curso</div>
+            </div>
+            <button class="widget-action">Ver todos</button>
+          </div>
+          <div class="activity-list">
+
+            <div class="activity-item">
+              <div class="activity-icon stat-icon--blue" style="font-size:0.8rem;font-weight:700;color:#5b7fce;">
+                JR
+              </div>
+              <div class="activity-body">
+                <div class="activity-text"><strong>Juan Ramírez</strong> — 3 motores</div>
+                <div class="activity-time">CAT C15 · Cummins ISX · Detroit DD15</div>
+              </div>
+              <span class="status-badge status-badge--active">En proceso</span>
+            </div>
+
+            <div class="activity-item">
+              <div class="activity-icon stat-icon--green" style="font-size:0.8rem;font-weight:700;color:#4caf82;">
+                ML
+              </div>
+              <div class="activity-body">
+                <div class="activity-text"><strong>Miguel López</strong> — 2 motores</div>
+                <div class="activity-time">Paccar MX-13 · Volvo D13</div>
+              </div>
+              <span class="status-badge status-badge--active">En proceso</span>
+            </div>
+
+            <div class="activity-item">
+              <div class="activity-icon stat-icon--orange" style="font-size:0.8rem;font-weight:700;color:#e0a042;">
+                TS
+              </div>
+              <div class="activity-body">
+                <div class="activity-text"><strong>Transportes del Sur</strong> — 1 motor</div>
+                <div class="activity-time">Cummins ISB 6.7</div>
+              </div>
+              <span class="status-badge status-badge--pending">Diagnóstico</span>
+            </div>
+
+            <div class="activity-item">
+              <div class="activity-icon stat-icon--purple" style="font-size:0.8rem;font-weight:700;color:#9b59b6;">
+                AG
+              </div>
+              <div class="activity-body">
+                <div class="activity-text"><strong>Auto García</strong> — 3 motores</div>
+                <div class="activity-time">CAT C12 · Detroit DD13 · Navistar N13</div>
+              </div>
+              <span class="status-badge status-badge--active">En proceso</span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Actividad reciente del taller -->
+        <div class="widget">
+          <div class="widget-header">
+            <div>
+              <div class="widget-title">Actividad reciente</div>
+              <div class="widget-subtitle">Últimos movimientos en expedientes</div>
+            </div>
+            <button class="widget-action">Historial</button>
+          </div>
+          <div class="activity-list">
+            <div class="activity-item">
+              <div class="activity-icon stat-icon--blue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5b7fce" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+              <div class="activity-body">
+                <div class="activity-text">Video subido al motor <strong>CAT C15</strong> de Juan R.</div>
+                <div class="activity-time">Hace 12 min</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon stat-icon--green"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4caf82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+              <div class="activity-body">
+                <div class="activity-text">5 fotos agregadas al <strong>Paccar MX-13</strong> de Miguel L.</div>
+                <div class="activity-time">Hace 1 hora</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon stat-icon--orange"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e0a042" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></div>
+              <div class="activity-body">
+                <div class="activity-text">Motor <strong>Cummins ISB 6.7</strong> — diagnóstico iniciado</div>
+                <div class="activity-time">Hace 3 horas</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon stat-icon--green"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4caf82" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+              <div class="activity-body">
+                <div class="activity-text">Motor <strong>Detroit DD15</strong> de Juan R. — <strong>completado</strong></div>
+                <div class="activity-time">Ayer, 5:30 PM</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Storage -->
+          <div class="storage-bar-wrap" style="margin-top:20px;">
+            <div class="storage-labels">
+              <span>2.4 GB usados</span>
+              <span>10 GB total</span>
+            </div>
+            <div class="storage-bar">
+              <div class="storage-bar-fill" style="width: 24%;"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../../utils/admin.js"></script>
+</body>
+</html>

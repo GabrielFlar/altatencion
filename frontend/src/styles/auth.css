@@ -1,0 +1,212 @@
+/* ==============================================
+   auth.css — Estilos de Login, Registro y Reset
+   ============================================== */
+
+/* ─── Body auth ─── */
+body {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 24px;
+  position: relative; overflow: hidden;
+}
+
+/* Fondo decorativo */
+body::before {
+  content: '';
+  position: fixed;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(91,127,206,0.09) 0%, transparent 70%);
+  top: -120px; right: -120px;
+  border-radius: 50%; pointer-events: none;
+}
+body::after {
+  content: '';
+  position: fixed;
+  width: 380px; height: 380px;
+  background: radial-gradient(circle, rgba(124,159,212,0.06) 0%, transparent 70%);
+  bottom: -80px; left: -80px;
+  border-radius: 50%; pointer-events: none;
+}
+
+/* ─── Marca en auth ─── */
+.brand { margin-bottom: 32px; animation: fadeUp 0.5s ease; }
+
+/* ─── Tarjeta ─── */
+.card {
+  background: #e8ecf0;
+  border-radius: 28px;
+  box-shadow: 8px 8px 20px #c5cad1, -8px -8px 20px #ffffff;
+  padding: 44px 40px;
+  width: 100%; max-width: 420px;
+  animation: fadeUp 0.4s ease 0.1s both;
+  position: relative; z-index: 1;
+}
+
+/* ─── Encabezado ─── */
+.card-header { text-align: center; margin-bottom: 32px; }
+.card-title {
+  font-size: 1.8rem; font-weight: 800;
+  color: #2d3748; letter-spacing: -0.03em; margin-bottom: 6px;
+}
+.card-subtitle { font-size: 0.9rem; color: #718096; }
+
+/* ─── Alerta ─── */
+.alert {
+  display: flex; align-items: center; gap: 10px;
+  border-radius: 12px; padding: 12px 16px;
+  font-size: 0.875rem; font-weight: 500;
+  margin-bottom: 20px;
+  box-shadow: inset 3px 3px 8px rgba(0,0,0,0.06);
+  animation: fadeUp 0.25s ease;
+}
+.alert svg { flex-shrink: 0; max-width: none; }
+.alert-error   { background: #fde8e8; color: #c0392b; }
+.alert-success { background: #e8f5ee; color: #27ae60; }
+
+/* ─── Formulario ─── */
+.form { display: flex; flex-direction: column; gap: 18px; }
+
+/* ─── Campo ─── */
+.field { display: flex; flex-direction: column; gap: 7px; }
+.field-label {
+  font-size: 0.82rem; font-weight: 600;
+  color: #718096; padding-left: 6px; letter-spacing: 0.02em;
+}
+.field-error {
+  font-size: 0.78rem; color: #d96a6a;
+  padding-left: 6px; animation: fadeUp 0.2s ease;
+}
+
+/* ─── Input con ícono ─── */
+.input-wrap { position: relative; }
+.input-wrap .ico {
+  position: absolute;
+  left: 16px; top: 50%;
+  transform: translateY(-50%);
+  width: 18px; height: 18px;
+  max-width: 18px; max-height: 18px;
+  color: #a0aec0;
+  pointer-events: none;
+  transition: color 0.2s;
+  display: block; flex-shrink: 0;
+}
+.input-wrap:focus-within .ico { color: #5b7fce; }
+
+.inp {
+  width: 100%;
+  background: #e8ecf0;
+  border: none; border-radius: 999px;
+  box-shadow: inset 4px 4px 10px #c5cad1, inset -4px -4px 10px #ffffff;
+  padding: 15px 48px 15px 46px;
+  color: #2d3748; font-size: 0.95rem;
+  font-family: 'Inter', sans-serif;
+  outline: none; transition: box-shadow 0.25s;
+}
+.inp::placeholder { color: #a0aec0; }
+.inp:focus {
+  box-shadow: inset 4px 4px 10px #c5cad1,
+              inset -4px -4px 10px #ffffff,
+              0 0 0 2.5px rgba(91,127,206,0.22);
+}
+.inp.err {
+  box-shadow: inset 4px 4px 10px #c5cad1,
+              inset -4px -4px 10px #ffffff,
+              0 0 0 2px rgba(217,106,106,0.38);
+}
+
+/* ─── Toggle contraseña ─── */
+.pw-toggle {
+  position: absolute; right: 14px; top: 50%;
+  transform: translateY(-50%);
+  background: none; border: none;
+  cursor: pointer; color: #a0aec0;
+  padding: 5px; border-radius: 50%;
+  display: flex; align-items: center;
+  transition: color 0.2s, background 0.2s;
+}
+.pw-toggle:hover { color: #5b7fce; background: rgba(91,127,206,0.08); }
+.pw-toggle svg { display: block; max-width: none; }
+
+/* ─── Fila recordar / olvidé ─── */
+.options {
+  display: flex; align-items: center;
+  justify-content: space-between;
+}
+.check-label {
+  display: flex; align-items: center;
+  gap: 8px; cursor: pointer; user-select: none;
+}
+.check-label input { display: none; }
+.check-box {
+  width: 20px; height: 20px;
+  border-radius: 6px; background: #e8ecf0;
+  box-shadow: inset 3px 3px 7px #c5cad1, inset -3px -3px 7px #fff;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s; flex-shrink: 0;
+}
+.check-label input:checked + .check-box {
+  background: linear-gradient(135deg, #5b7fce, #7c9fd4);
+  box-shadow: 2px 2px 6px rgba(91,127,206,0.4);
+}
+.check-box svg {
+  opacity: 0; transform: scale(0.5);
+  transition: all 0.15s; display: block; max-width: none;
+}
+.check-label input:checked + .check-box svg { opacity: 1; transform: scale(1); }
+.check-text { font-size: 0.85rem; color: #718096; font-weight: 500; }
+.forgot {
+  font-size: 0.85rem; color: #5b7fce;
+  font-weight: 600; transition: color 0.15s;
+}
+.forgot:hover { color: #4a6abf; text-decoration: underline; }
+
+/* ─── Botón submit ─── */
+.btn-submit {
+  width: 100%; margin-top: 4px;
+  background: linear-gradient(135deg, #5b7fce 0%, #7c9fd4 100%);
+  color: #fff; border: none; border-radius: 999px; padding: 15px;
+  font-size: 0.95rem; font-weight: 700;
+  font-family: 'Inter', sans-serif; letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 5px 5px 15px rgba(91,127,206,0.4), -3px -3px 10px rgba(255,255,255,0.7);
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  transition: all 0.25s;
+}
+.btn-submit:hover {
+  box-shadow: 7px 7px 22px rgba(91,127,206,0.5), -3px -3px 10px rgba(255,255,255,0.8);
+  transform: translateY(-1px);
+}
+.btn-submit:active { transform: translateY(0) scale(0.99); box-shadow: 3px 3px 10px rgba(91,127,206,0.4); }
+.btn-submit:disabled { opacity: 0.75; pointer-events: none; }
+
+/* Spinner */
+.spinner {
+  width: 18px; height: 18px;
+  border: 2px solid rgba(255,255,255,0.35);
+  border-top-color: #fff; border-radius: 50%;
+  animation: spin 0.7s linear infinite; flex-shrink: 0;
+}
+
+/* ─── Footer de la tarjeta ─── */
+.card-footer { text-align: center; margin-top: 24px; font-size: 0.875rem; color: #718096; }
+.card-footer a { color: #5b7fce; font-weight: 600; transition: color 0.15s; }
+.card-footer a:hover { color: #4a6abf; }
+
+/* ─── Indicador de fortaleza de contraseña (registro) ─── */
+.pw-strength { margin-top: 6px; display: flex; gap: 4px; align-items: center; }
+.pw-strength__bars { display: flex; gap: 4px; flex: 1; }
+.pw-strength__bar {
+  height: 4px; flex: 1; border-radius: 999px;
+  background: #c5cad1; transition: background 0.25s;
+}
+.pw-strength__bar.active-1 { background: #d96a6a; }
+.pw-strength__bar.active-2 { background: #e0a042; }
+.pw-strength__bar.active-3 { background: #4caf82; }
+.pw-strength__label { font-size: 0.75rem; color: #a0aec0; width: 60px; text-align: right; font-weight: 500; }
+
+/* ─── Responsive ─── */
+@media (max-width: 460px) {
+  .card { padding: 32px 22px; border-radius: 22px; }
+  .card-title { font-size: 1.5rem; }
+}

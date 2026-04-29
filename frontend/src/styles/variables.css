@@ -1,0 +1,71 @@
+/* =========================================
+   ALTAATENCIÓN - Design System Variables
+   Tema: Neumorphism + Dark Mode opcional
+   ========================================= */
+
+:root {
+  /* --- Colores base (Neumorphism light) --- */
+  --bg-base: #e8ecf0;
+  --bg-card: #e8ecf0;
+  --bg-input: #e8ecf0;
+
+  /* Sombras neumorphism */
+  --shadow-neu-out:  6px 6px 14px #c5cad1, -6px -6px 14px #ffffff;
+  --shadow-neu-in:   inset 4px 4px 10px #c5cad1, inset -4px -4px 10px #ffffff;
+  --shadow-neu-hover: 8px 8px 20px #b8bec7, -8px -8px 20px #ffffff;
+  --shadow-btn:      4px 4px 10px #c5cad1, -2px -2px 8px #ffffff;
+  --shadow-btn-active: inset 3px 3px 8px #c5cad1, inset -3px -3px 8px #ffffff;
+
+  /* --- Tipografía --- */
+  --font-base: 'Inter', 'Segoe UI', sans-serif;
+  --font-display: 'Inter', sans-serif;
+
+  /* --- Colores de acento --- */
+  --accent-primary: #5b7fce;
+  --accent-primary-dark: #4a6abf;
+  --accent-secondary: #7c9fd4;
+  --accent-success: #4caf82;
+  --accent-warning: #e0a042;
+  --accent-danger: #d96a6a;
+
+  /* --- Texto --- */
+  --text-primary: #2d3748;
+  --text-secondary: #718096;
+  --text-muted: #a0aec0;
+  --text-light: #f7fafc;
+
+  /* --- Radios --- */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  /* --- Espaciado --- */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+
+  /* --- Transiciones --- */
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.25s ease;
+  --transition-slow: 0.4s ease;
+
+  /* --- Z-index --- */
+  --z-modal: 1000;
+  --z-nav: 900;
+  --z-tooltip: 800;
+}
+
+/* Modo oscuro (futuro) */
+[data-theme="dark"] {
+  --bg-base: #1a1f2e;
+  --bg-card: #1f2535;
+  --shadow-neu-out: 6px 6px 14px #12151f, -6px -6px 14px #222840;
+  --shadow-neu-in: inset 4px 4px 10px #12151f, inset -4px -4px 10px #222840;
+  --text-primary: #e2e8f0;
+  --text-secondary: #a0aec0;
+}
